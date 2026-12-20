@@ -13,7 +13,7 @@ dependencies:
     sdk: flutter
   cupertino_icons: ^2.0.0
   google_fonts: ^9.0.0
-  http: ^1.6.0
+  http: ^1.7.0
   json_annotation: ^4.11.0
   material_ui: ^1.13.0
   uuid: ^4.7.0
