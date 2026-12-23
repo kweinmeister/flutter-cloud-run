@@ -6,16 +6,26 @@ on:
   pull_request:
     branches: [ "main" ]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # Uses subosito/flutter-action to enable support for both
       # standard Dart packages (backend) and Flutter packages (frontend)
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: 'stable'
           cache: true
@@ -23,7 +33,7 @@ jobs:
           cache-key: 'flutter-:os:-:channel:-:version:-:arch:-:hash:'
           # Use explicit hash of all lockfiles for monorepo support
           pub-cache-key: "flutter-pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}-:channel:-:version:"
-          
+
       - name: Install dependencies
         run: dart pub get
 
@@ -38,4 +48,3 @@ jobs:
         run: |
           dart run tool/exec.dart "dart test" --exclude=frontend
           cd frontend && flutter test
-
