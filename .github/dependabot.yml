@@ -5,33 +5,69 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns:
+          - "*"
 
   # Maintain dependencies for Docker
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      docker-images:
+        patterns:
+          - "*"
 
   # Root Dart project
   - package-ecosystem: "pub"
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      pub-dependencies:
+        patterns:
+          - "*"
 
   # Backend package
   - package-ecosystem: "pub"
     directory: "/backend"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      pub-dependencies:
+        patterns:
+          - "*"
 
   # Frontend package
   - package-ecosystem: "pub"
     directory: "/frontend"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      pub-dependencies:
+        patterns:
+          - "*"
 
   # Shared package
   - package-ecosystem: "pub"
     directory: "/shared"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      pub-dependencies:
+        patterns:
+          - "*"
